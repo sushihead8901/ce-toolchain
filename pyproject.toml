@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ce-toolchain"
+version = "0.1.0"
+description = "cross-compilation toolchain for Windows CE / Windows Mobile targets using cegcc"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "BSD-2-Clause" }
+authors = [{ name = "Hedy", email = "admin@bojan.social" }]
+classifiers = [
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3",
+]
+
+keywords = [
+    "windows-ce",
+    "windows-mobile",
+    "cross-compile",
+    "gcc",
+    "cegcc",
+    "toolchain",
+]
+dependencies = ["requests>=2.31", "click>=8.1", "tqdm>=4.66"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+ce-toolchain = "ce_toolchain.cli:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ce_toolchain"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

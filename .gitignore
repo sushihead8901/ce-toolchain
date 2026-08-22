@@ -1,0 +1,7 @@
+downloads/
+sysroot/
+__pycache__/
+.venv/
+build/
+toolchain/
+src/

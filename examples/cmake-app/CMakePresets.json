@@ -1,0 +1,14 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "wince",
+      "displayName": "Windows CE 5.2 / WM5 (armv4i)",
+      "generator": "Unix Makefiles",
+      "toolchainFile": "${sourceDir}/../../cmake/arm-wince-mingw32ce.cmake",
+      "binaryDir": "${sourceDir}/../../build/presets/hello-cmake"
+    }
+  ],
+  "buildPresets": [{ "name": "wince", "configurePreset": "wince" }]
+}
