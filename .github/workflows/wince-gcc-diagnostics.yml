@@ -33,6 +33,9 @@ jobs:
           set -o pipefail
           ce-toolchain build-toolchain 2>&1 | tee toolchain-build.log
 
+      - name: Prepare SDK download directory
+        run: mkdir -p downloads
+
       - name: Install Windows CE 5.0 Standard SDK
         run: |
           ce-toolchain fetch-sdk ce5-standard
