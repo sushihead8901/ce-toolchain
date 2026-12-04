@@ -1,4 +1,4 @@
-name: WinCE GCC build diagnostics
+name: HOS Windows CE build
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  build-gcc:
+  build-hos:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
@@ -27,19 +27,33 @@ jobs:
       - name: Install ce-toolchain
         run: python3 -m pip install --user --break-system-packages -e .
 
-      - name: Build binutils and GCC
+      - name: Build complete WinCE toolchain
         shell: bash
         run: |
           set -o pipefail
-          ce-toolchain build-toolchain --components binutils,gcc 2>&1 | tee gcc-build.log
+          ce-toolchain build-toolchain 2>&1 | tee toolchain-build.log
 
-      - name: Preserve GCC diagnostics
+      - name: Install Windows CE 5.0 Standard SDK
+        run: |
+          ce-toolchain fetch-sdk ce5-standard
+          ce-toolchain install-sysroot ce5-standard-arm
+
+      - name: Compile HOS dashboard
+        run: |
+          mkdir -p build
+          toolchain/cegcc/bin/arm-wince-mingw32ce-g++ \
+            -Os -s -mwindows \
+            -I sysroot/ce5-standard-arm/include \
+            -L sysroot/ce5-standard-arm/lib \
+            HOS/main.cpp -o build/HamandaioseOS.exe
+
+      - name: Upload HOS executable and build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: wince-gcc-diagnostics
+          name: HOS-WindowsCE-build
           if-no-files-found: warn
           retention-days: 14
           path: |
-            gcc-build.log
-            build/gcc/config.log
+            build/HamandaioseOS.exe
+            toolchain-build.log
