@@ -8,7 +8,7 @@ static bool g_noGpsPage = false;
 static RECT g_pageButton = { 386, 214, 466, 260 };
 static RECT g_menuButton = { 386, 158, 466, 204 };
 
-static void Text(HDC dc, int x, int y, const char* value, COLORREF color, int size) {
+static void Text(HDC dc, int x, int y, const wchar_t* value, COLORREF color, int size) {
     SetTextColor(dc, color);
     LOGFONT lf;
     ZeroMemory(&lf, sizeof(lf));
@@ -19,10 +19,10 @@ static void Text(HDC dc, int x, int y, const char* value, COLORREF color, int si
     lf.lfClipPrecision = CLIP_DEFAULT_PRECIS;
     lf.lfQuality = DEFAULT_QUALITY;
     lf.lfPitchAndFamily = DEFAULT_PITCH | FF_SWISS;
-    lstrcpy(lf.lfFaceName, "Arial");
+    lstrcpy(lf.lfFaceName, L"ArialL");
     HFONT font = CreateFontIndirect(&lf);
     HFONT old = (HFONT)SelectObject(dc, font);
-    TextOut(dc, x, y, value, lstrlen(value));
+    TextOutW(dc, x, y, value, lstrlenW(value));
     SelectObject(dc, old);
     if (font) DeleteObject(font);
 }
@@ -39,21 +39,21 @@ static void Panel(HDC dc, int x, int y, int w, int h, COLORREF fill) {
     DeleteObject(pen);
 }
 
-static void Button(HDC dc, const RECT* r, const char* label) {
+static void Button(HDC dc, const RECT* r, const wchar_t* label) {
     Panel(dc, r->left, r->top, r->right-r->left, r->bottom-r->top, RGB(32, 48, 59));
     Text(dc, r->left + 13, r->top + 13, label, RGB(225, 237, 242), 18);
 }
 
 static void Header(HDC dc) {
-    Text(dc, 14, 8, "HAMANDAIOSE OS", RGB(230, 239, 243), 19);
-    Text(dc, 16, 31, "BIKE EDITION  |  MAESTRO 5310", RGB(110, 176, 190), 11);
-    Text(dc, 280, 16, "GPS  READY*", RGB(117, 196, 153), 13);
-    Text(dc, 280, 34, "BATTERY  --", RGB(180, 190, 196), 11);
+    Text(dc, 14, 8, L"HAMANDAIOSE OSL", RGB(230, 239, 243), 19);
+    Text(dc, 16, 31, L"BIKE EDITION  |  MAESTRO 5310L", RGB(110, 176, 190), 11);
+    Text(dc, 280, 16, L"GPS  READY*L", RGB(117, 196, 153), 13);
+    Text(dc, 280, 34, L"BATTERY  --L", RGB(180, 190, 196), 11);
 }
 
 static void DrawRpmDemo(HDC dc, int x, int y) {
-    Text(dc, x, y, "RPM", RGB(160, 183, 193), 12);
-    Text(dc, x + 39, y, "DEMO", RGB(224, 170, 85), 10);
+    Text(dc, x, y, L"RPML", RGB(160, 183, 193), 12);
+    Text(dc, x + 39, y, L"DEMOL", RGB(224, 170, 85), 10);
     for (int i = 0; i < 8; ++i) {
         COLORREF c = (i < 3) ? RGB(79, 174, 137) : RGB(49, 67, 77);
         HBRUSH b = CreateSolidBrush(c);
@@ -83,38 +83,38 @@ static void DrawMap(HDC dc) {
     HBRUSH oldBrush = (HBRUSH)SelectObject(dc, dot);
     Ellipse(dc, 234, 174, 247, 187);
     SelectObject(dc, oldBrush); DeleteObject(dot);
-    Text(dc, 187, 220, "POSITION PREVIEW", RGB(125, 157, 169), 10);
+    Text(dc, 187, 220, L"POSITION PREVIEWL", RGB(125, 157, 169), 10);
 }
 
 static void DrawMainPage(HDC dc) {
     Panel(dc, 12, 65, 148, 184, RGB(24, 37, 46));
-    Text(dc, 24, 76, "NEXT SERVICE", RGB(137, 166, 177), 11);
-    Text(dc, 24, 94, "NOT SET", RGB(230, 238, 240), 15);
-    Text(dc, 24, 128, "SPEED", RGB(137, 166, 177), 12);
-    Text(dc, 21, 143, "--", RGB(245, 248, 249), 49);
-    Text(dc, 111, 173, "MPH", RGB(137, 166, 177), 12);
-    Text(dc, 24, 211, "TRIP  --.- mi", RGB(205, 218, 223), 14);
+    Text(dc, 24, 76, L"NEXT SERVICEL", RGB(137, 166, 177), 11);
+    Text(dc, 24, 94, L"NOT SETL", RGB(230, 238, 240), 15);
+    Text(dc, 24, 128, L"SPEEDL", RGB(137, 166, 177), 12);
+    Text(dc, 21, 143, L"--L", RGB(245, 248, 249), 49);
+    Text(dc, 111, 173, L"MPHL", RGB(137, 166, 177), 12);
+    Text(dc, 24, 211, L"TRIP  --.- miL", RGB(205, 218, 223), 14);
     Panel(dc, 174, 65, 202, 1, RGB(24, 37, 46));
     DrawMap(dc);
     Panel(dc, 386, 65, 80, 80, RGB(24, 37, 46));
     DrawRpmDemo(dc, 395, 83);
-    Button(dc, &g_menuButton, "MENU");
-    Button(dc, &g_pageButton, "PAGE");
-    Text(dc, 389, 264, "1 / 2", RGB(130, 153, 163), 10);
+    Button(dc, &g_menuButton, L"MENUL");
+    Button(dc, &g_pageButton, L"PAGEL");
+    Text(dc, 389, 264, L"1 / 2L", RGB(130, 153, 163), 10);
 }
 
 static void DrawNoGpsPage(HDC dc) {
     Panel(dc, 12, 65, 354, 184, RGB(24, 37, 46));
-    Text(dc, 26, 78, "SPEED", RGB(137, 166, 177), 12);
-    Text(dc, 23, 97, "--", RGB(245, 248, 249), 58);
-    Text(dc, 140, 129, "MPH", RGB(137, 166, 177), 14);
-    Text(dc, 26, 177, "TRIP  --.- mi", RGB(205, 218, 223), 16);
-    Text(dc, 26, 215, "GPS PAGE HIDDEN", RGB(130, 153, 163), 11);
+    Text(dc, 26, 78, L"SPEEDL", RGB(137, 166, 177), 12);
+    Text(dc, 23, 97, L"--L", RGB(245, 248, 249), 58);
+    Text(dc, 140, 129, L"MPHL", RGB(137, 166, 177), 14);
+    Text(dc, 26, 177, L"TRIP  --.- miL", RGB(205, 218, 223), 16);
+    Text(dc, 26, 215, L"GPS PAGE HIDDENL", RGB(130, 153, 163), 11);
     Panel(dc, 386, 65, 80, 80, RGB(24, 37, 46));
     DrawRpmDemo(dc, 395, 83);
-    Button(dc, &g_menuButton, "MENU");
-    Button(dc, &g_pageButton, "PAGE");
-    Text(dc, 389, 264, "2 / 2", RGB(130, 153, 163), 10);
+    Button(dc, &g_menuButton, L"MENUL");
+    Button(dc, &g_pageButton, L"PAGEL");
+    Text(dc, 389, 264, L"2 / 2L", RGB(130, 153, 163), 10);
 }
 
 static void Paint(HWND hwnd) {
@@ -146,9 +146,9 @@ static LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         }
         if (x >= g_menuButton.left && x <= g_menuButton.right &&
             y >= g_menuButton.top && y <= g_menuButton.bottom) {
-            MessageBox(hwnd,
-                "HAMANDAIOSE OS\n\nSettings and live sensor support are planned.",
-                "HOS MENU", MB_OK | MB_ICONINFORMATION);
+            MessageBoxW(hwnd,
+                L"HAMANDAIOSE OS\n\nSettings and live sensor support are planned.L",
+                L"HOS MENUL", MB_OK | MB_ICONINFORMATION);
             return 0;
         }
         return 0;
@@ -157,19 +157,19 @@ static LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         PostQuitMessage(0);
         return 0;
     }
-    return DefWindowProc(hwnd, msg, wp, lp);
+    return DefWindowProcW(hwnd, msg, wp, lp);
 }
 
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int show) {
-    WNDCLASSA wc;
+    WNDCLASSW wc;
     ZeroMemory(&wc, sizeof(wc));
     wc.lpfnWndProc = WindowProc;
     wc.hInstance = instance;
     wc.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);
-    wc.lpszClassName = "HamandaioseOSWindow";
+    wc.lpszClassName = L"HamandaioseOSWindowL";
     wc.hCursor = LoadCursor(NULL, IDC_ARROW);
-    if (!RegisterClass(&wc)) return 1;
-    HWND hwnd = CreateWindowEx(0, wc.lpszClassName, "Hamandaiose OS",
+    if (!RegisterClassW(&wc)) return 1;
+    HWND hwnd = CreateWindowExW(0, wc.lpszClassName, L"Hamandaiose OSL",
         WS_POPUP | WS_VISIBLE, 0, 0, SCREEN_W, SCREEN_H,
         NULL, NULL, instance, NULL);
     if (!hwnd) return 2;
