@@ -44,6 +44,8 @@ jobs:
       - name: Compile HOS dashboard
         run: |
           mkdir -p build
+          # Normalize a legacy CE5 SDK type macro for GCC.
+          sed -i 's/^#define _VARIANT_BOOL.*/#define _VARIANT_BOOL short/' sysroot/ce5-standard-arm/include/wtypes.h
           toolchain/cegcc/bin/arm-wince-mingw32ce-g++ \
             -Os -s \
             '-D__int64=long long' \
