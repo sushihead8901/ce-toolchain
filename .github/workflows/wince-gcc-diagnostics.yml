@@ -46,6 +46,8 @@ jobs:
           mkdir -p build
           toolchain/cegcc/bin/arm-wince-mingw32ce-g++ \
             -Os -s \
+            '-D__int64=long long' \
+            -D_inline=inline \
             -I sysroot/ce5-standard-arm/include \
             -L sysroot/ce5-standard-arm/lib \
             HOS/main.cpp -o build/HamandaioseOS.exe
