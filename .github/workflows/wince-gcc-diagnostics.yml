@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 180
     steps:
       - name: Check out fork
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install build dependencies
         run: |
@@ -45,14 +45,14 @@ jobs:
         run: |
           mkdir -p build
           toolchain/cegcc/bin/arm-wince-mingw32ce-g++ \
-            -Os -s -mwindows \
+            -Os -s \
             -I sysroot/ce5-standard-arm/include \
             -L sysroot/ce5-standard-arm/lib \
             HOS/main.cpp -o build/HamandaioseOS.exe
 
       - name: Upload HOS executable and build log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: HOS-WindowsCE-build
           if-no-files-found: warn
