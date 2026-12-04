@@ -10,13 +10,21 @@ static RECT g_menuButton = { 386, 158, 466, 204 };
 
 static void Text(HDC dc, int x, int y, const char* value, COLORREF color, int size) {
     SetTextColor(dc, color);
-    HFONT font = CreateFontA(size, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
-        DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-        CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_SWISS, "Arial");
+    LOGFONT lf;
+    ZeroMemory(&lf, sizeof(lf));
+    lf.lfHeight = size;
+    lf.lfWeight = FW_NORMAL;
+    lf.lfCharSet = DEFAULT_CHARSET;
+    lf.lfOutPrecision = OUT_DEFAULT_PRECIS;
+    lf.lfClipPrecision = CLIP_DEFAULT_PRECIS;
+    lf.lfQuality = DEFAULT_QUALITY;
+    lf.lfPitchAndFamily = DEFAULT_PITCH | FF_SWISS;
+    lstrcpyA(lf.lfFaceName, "Arial");
+    HFONT font = CreateFontIndirect(&lf);
     HFONT old = (HFONT)SelectObject(dc, font);
     TextOutA(dc, x, y, value, lstrlenA(value));
     SelectObject(dc, old);
-    DeleteObject(font);
+    if (font) DeleteObject(font);
 }
 
 static void Panel(HDC dc, int x, int y, int w, int h, COLORREF fill) {
@@ -138,7 +146,7 @@ static LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         }
         if (x >= g_menuButton.left && x <= g_menuButton.right &&
             y >= g_menuButton.top && y <= g_menuButton.bottom) {
-            MessageBoxA(hwnd,
+            MessageBox(hwnd,
                 "HAMANDAIOSE OS\n\nSettings and live sensor support are planned.",
                 "HOS MENU", MB_OK | MB_ICONINFORMATION);
             return 0;
@@ -160,8 +168,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int show) {
     wc.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);
     wc.lpszClassName = "HamandaioseOSWindow";
     wc.hCursor = LoadCursor(NULL, IDC_ARROW);
-    if (!RegisterClassA(&wc)) return 1;
-    HWND hwnd = CreateWindowExA(0, wc.lpszClassName, "Hamandaiose OS",
+    if (!RegisterClass(&wc)) return 1;
+    HWND hwnd = CreateWindowEx(0, wc.lpszClassName, "Hamandaiose OS",
         WS_POPUP | WS_VISIBLE, 0, 0, SCREEN_W, SCREEN_H,
         NULL, NULL, instance, NULL);
     if (!hwnd) return 2;
