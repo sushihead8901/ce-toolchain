@@ -19,10 +19,10 @@ static void Text(HDC dc, int x, int y, const char* value, COLORREF color, int si
     lf.lfClipPrecision = CLIP_DEFAULT_PRECIS;
     lf.lfQuality = DEFAULT_QUALITY;
     lf.lfPitchAndFamily = DEFAULT_PITCH | FF_SWISS;
-    lstrcpyA(lf.lfFaceName, "Arial");
+    lstrcpy(lf.lfFaceName, "Arial");
     HFONT font = CreateFontIndirect(&lf);
     HFONT old = (HFONT)SelectObject(dc, font);
-    TextOutA(dc, x, y, value, lstrlenA(value));
+    TextOut(dc, x, y, value, lstrlen(value));
     SelectObject(dc, old);
     if (font) DeleteObject(font);
 }
