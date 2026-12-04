@@ -1,4 +1,4 @@
-// HOS dashboard prototype. Build workflow trigger after SDK directory fix.
+// HOS dashboard prototype. Unicode APIs and CE5 GCC compatibility retry.
 #include <windows.h>
 
 #define SCREEN_W 480
