@@ -1,0 +1,44 @@
+name: WinCE GCC build diagnostics
+
+on:
+  push:
+    branches:
+      - hos-gcc-diagnostics
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-gcc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check out fork
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            git make gcc g++ flex bison texinfo msitools p7zip-full cmake python3-pip
+
+      - name: Install ce-toolchain
+        run: python3 -m pip install --user --break-system-packages -e .
+
+      - name: Build binutils and GCC
+        shell: bash
+        run: |
+          set -o pipefail
+          ce-toolchain build-toolchain --components binutils,gcc 2>&1 | tee gcc-build.log
+
+      - name: Preserve GCC diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wince-gcc-diagnostics
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            gcc-build.log
+            build/gcc/config.log
