@@ -1,3 +1,4 @@
+// HOS dashboard prototype. Build workflow trigger after SDK directory fix.
 #include <windows.h>
 
 #define SCREEN_W 480
@@ -85,10 +86,8 @@ static void DrawMainPage(HDC dc) {
     Text(dc, 21, 143, "--", RGB(245, 248, 249), 49);
     Text(dc, 111, 173, "MPH", RGB(137, 166, 177), 12);
     Text(dc, 24, 211, "TRIP  --.- mi", RGB(205, 218, 223), 14);
-
     Panel(dc, 174, 65, 202, 1, RGB(24, 37, 46));
     DrawMap(dc);
-
     Panel(dc, 386, 65, 80, 80, RGB(24, 37, 46));
     DrawRpmDemo(dc, 395, 83);
     Button(dc, &g_menuButton, "MENU");
@@ -103,7 +102,6 @@ static void DrawNoGpsPage(HDC dc) {
     Text(dc, 140, 129, "MPH", RGB(137, 166, 177), 14);
     Text(dc, 26, 177, "TRIP  --.- mi", RGB(205, 218, 223), 16);
     Text(dc, 26, 215, "GPS PAGE HIDDEN", RGB(130, 153, 163), 11);
-
     Panel(dc, 386, 65, 80, 80, RGB(24, 37, 46));
     DrawRpmDemo(dc, 395, 83);
     Button(dc, &g_menuButton, "MENU");
@@ -163,14 +161,12 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int show) {
     wc.lpszClassName = "HamandaioseOSWindow";
     wc.hCursor = LoadCursor(NULL, IDC_ARROW);
     if (!RegisterClassA(&wc)) return 1;
-
     HWND hwnd = CreateWindowExA(0, wc.lpszClassName, "Hamandaiose OS",
         WS_POPUP | WS_VISIBLE, 0, 0, SCREEN_W, SCREEN_H,
         NULL, NULL, instance, NULL);
     if (!hwnd) return 2;
     ShowWindow(hwnd, show);
     UpdateWindow(hwnd);
-
     MSG msg;
     while (GetMessage(&msg, NULL, 0, 0) > 0) {
         TranslateMessage(&msg);
