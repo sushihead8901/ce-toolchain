@@ -46,7 +46,6 @@ jobs:
           mkdir -p build
           toolchain/cegcc/bin/arm-wince-mingw32ce-g++ \
             -Os \
-            -fno-wchar \
             -D__int64="long long" \
             -D_inline=inline \
             -DUNALIGNED= \
