@@ -41,26 +41,26 @@ jobs:
           ce-toolchain fetch-sdk ce5-standard
           ce-toolchain install-sysroot ce5-standard-arm
 
-      - name: Compile HOS dashboard
+      - name: Compile HOS smoke test
         run: |
           mkdir -p build
-          # Normalize a legacy CE5 SDK type macro for GCC.
-          sed -i 's/^#define _VARIANT_BOOL.*/#define _VARIANT_BOOL short/' sysroot/ce5-standard-arm/include/wtypes.h
           toolchain/cegcc/bin/arm-wince-mingw32ce-g++ \
-            -Os -s \
-            '-D__int64=long long' \
+            -Os \
+            -fno-wchar \
+            -D__int64="long long" \
             -D_inline=inline \
+            -DUNALIGNED= \
             -I sysroot/ce5-standard-arm/include \
             -L sysroot/ce5-standard-arm/lib \
-            HOS/main.cpp -o build/HamandaioseOS.exe
+            HOS/main.cpp -o build/HOS-SmokeTest.exe
 
       - name: Upload HOS executable and build log
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: HOS-WindowsCE-build
+          name: HOS-WindowsCE-smoke-test
           if-no-files-found: warn
           retention-days: 14
           path: |
-            build/HamandaioseOS.exe
+            build/HOS-SmokeTest.exe
             toolchain-build.log
