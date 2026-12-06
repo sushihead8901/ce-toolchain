@@ -46,18 +46,18 @@ jobs:
           set -o pipefail
           ce-toolchain smoke-test 2>&1 | tee smoke-test.log
 
-      - name: Compile HOS smoke test
+      - name: Compile HOS bike dashboard preview
         run: |
           mkdir -p build
           toolchain/cegcc/bin/arm-wince-mingw32ce-g++ \
             -Os \
-            HOS/main.cpp -o build/HOS-SmokeTest.exe
+            HOS/main.cpp -o build/HOS-BikePreview.exe
 
       - name: Upload executables and build logs
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: HOS-WindowsCE-smoke-test
+          name: HOS-WindowsCE-bike-preview
           if-no-files-found: warn
           retention-days: 14
           path: |
