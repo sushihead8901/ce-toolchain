@@ -46,12 +46,15 @@ jobs:
           set -o pipefail
           ce-toolchain smoke-test 2>&1 | tee smoke-test.log
 
-      - name: Compile HOS bike dashboard preview
+      - name: Compile HOS bike dashboard and OS chooser
         run: |
           mkdir -p build
           toolchain/cegcc/bin/arm-wince-mingw32ce-g++ \
             -Os \
             HOS/main.cpp -o build/HOS-BikePreview.exe
+          toolchain/cegcc/bin/arm-wince-mingw32ce-g++ \
+            -Os \
+            HOS/OSChooser.cpp -o build/HOS-OSChooser.exe
 
       - name: Upload executables and build logs
         if: always()
