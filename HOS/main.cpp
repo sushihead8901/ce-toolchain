@@ -8,13 +8,23 @@ static const TCHAR kClassName[] = TEXT("HamandaioseOS");
 static void DrawTextAt(HDC dc, int x, int y, LPCTSTR value, COLORREF color, int height) {
     SetTextColor(dc, color);
     SetBkMode(dc, TRANSPARENT);
-    HFONT font = CreateFont(height, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
-                            DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-                            DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, TEXT("Arial"));
+
+    LOGFONT lf;
+    ZeroMemory(&lf, sizeof(lf));
+    lf.lfHeight = height;
+    lf.lfWeight = FW_NORMAL;
+    lf.lfCharSet = DEFAULT_CHARSET;
+    lf.lfOutPrecision = OUT_DEFAULT_PRECIS;
+    lf.lfClipPrecision = CLIP_DEFAULT_PRECIS;
+    lf.lfQuality = DEFAULT_QUALITY;
+    lf.lfPitchAndFamily = DEFAULT_PITCH | FF_SWISS;
+    lstrcpy(lf.lfFaceName, TEXT("Arial"));
+
+    HFONT font = CreateFontIndirect(&lf);
     HFONT old = (HFONT)SelectObject(dc, font);
-    TextOut(dc, x, y, value, lstrlen(value));
+    ExtTextOut(dc, x, y, 0, NULL, value, lstrlen(value), NULL);
     SelectObject(dc, old);
-    DeleteObject(font);
+    if (font) DeleteObject(font);
 }
 
 static void FillPanel(HDC dc, int left, int top, int right, int bottom, COLORREF color) {
